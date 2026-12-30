@@ -130,13 +130,14 @@ def report(data, minutes):
             f'<button data-ics="{escape(event)}">В календарь ↓</button></article>'
         )
     template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
-    return (
-        template.replace("{{minutes}}", str(minutes))
-        .replace("{{count}}", str(len(rows)))
-        .replace("{{options}}", options)
-        .replace("{{rows}}", "".join(rows))
-        .replace("{{title}}", escape(data["title"]))
-    )
+    fields = {
+        "minutes": str(minutes),
+        "count": str(len(rows)),
+        "options": options,
+        "rows": "".join(rows),
+        "title": escape(data["title"]),
+    }
+    return re.sub(r"\{\{(\w+)\}\}", lambda match: fields[match[1]], template)
 
 
 def main():
