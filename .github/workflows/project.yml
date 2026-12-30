@@ -13,7 +13,8 @@ permissions:
   contents: read
 jobs:
   report:
-    runs-on: windows-latest
+    runs-on: ${{ github.ref == 'refs/heads/main' && vars.OKNO_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +23,7 @@ jobs:
       - name: Find shared meeting slots and build offline calendar
         env:
           MINUTES: ${{ inputs.minutes || '45' }}
-        run: python planner.py data/week.json --minutes "$env:MINUTES"
+        run: python planner.py data/week.json --minutes "$MINUTES"
       - uses: actions/upload-artifact@v4
         with:
           name: okno-report

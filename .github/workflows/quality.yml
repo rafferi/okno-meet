@@ -4,7 +4,8 @@ permissions:
   contents: read
 jobs:
   quality:
-    runs-on: windows-latest
+    runs-on: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.OKNO_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

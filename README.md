@@ -34,6 +34,8 @@ python planner.py data/week.json --minutes 45
 - [Quality CI](https://github.com/rafferi/okno-meet/actions/workflows/quality.yml) при каждом push и pull request запускает Ruff и функциональные тесты pytest. В журнале видны названия тестов и причины ошибок.
 - [Project CI](https://github.com/rafferi/okno-meet/actions/workflows/project.yml) создаёт отчёт при изменении программы, шаблона, данных или самого workflow в main. Через Run workflow можно выбрать длительность. Откройте запуск, скачайте okno-report из Artifacts, распакуйте и откройте index.html. Для скачивания через GitHub войдите в аккаунт. Срок хранения задан в 90 дней.
 
+По умолчанию оба процесса выполняются на ubuntu-latest. При длинной очереди владелец может временно задать переменную репозитория `OKNO_RUNNER` с уникальной меткой одноразового Linux-исполнителя для main. Проверки pull request всегда используют машины GitHub. Команды проверок и сборки отчёта одинаковы для обоих вариантов.
+
 Локально проверки запускаются из корня проекта.
 
 ```bash
