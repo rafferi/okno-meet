@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Окно · {{title}}</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0 auto;padding:32px 5vw 70px;max-width:1160px;background:#f6f5ef;color:#162f2c;font:16px system-ui}
+header,section,div {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header {font-weight:800;font-size:24px;letter-spacing:-1px}
+header small {font-size:14px;letter-spacing:0;font-weight:500}
+h1 {font-size:clamp(38px,7vw,84px);letter-spacing:-.06em;line-height:1.05;margin:56px 0 20px;overflow-wrap:anywhere}
+section {margin:32px 0 20px}
+select,button {font:inherit;color:inherit;border:1px solid #bacac3;border-radius:30px;padding:11px 16px;background:transparent;cursor:pointer}
+select {max-width:100%}
+main {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
+article {background:white;border-radius:22px;padding:24px}
+article:first-child {background:#12483f;color:white}
+strong {color:#d6fc80;font-size:14px;display:block;min-height:20px}
+h2 {font-size:29px;letter-spacing:-1px;margin:10px 0 24px}
+div {display:grid;gap:0}
+span {display:flex;justify-content:space-between;gap:8px;border-top:1px solid #98aaa54d;padding:12px 0;overflow-wrap:anywhere}
+b {white-space:nowrap;font-variant-numeric:tabular-nums}
+button {margin-top:16px;width:100%;font-weight:600}
+article:first-child button,button:hover {background:#d6fc80;color:#112f29;border-color:#d6fc80}
+[hidden] {display:none}
+</style>
+<header>◩ Окно <small>Планировщик встреч</small></header>
+<h1>{{title}}</h1>
+<p>Длительность — {{minutes}} мин. Подходящих вариантов — {{count}}.</p>
+<section>
+<label>Моё время <select id="person">{{options}}</select></label>
+<label>Дата <select id="day"><option value="">Все даты</option></select></label>
+</section>
+<main>{{rows}}</main>
+<p id="empty" hidden>Общего времени нет. Попробуйте сократить встречу или добавить даты.</p>
+<script>
+const person = document.querySelector('#person');
+const day = document.querySelector('#day');
+const cards = [...document.querySelectorAll('article')];
+document.querySelector('#empty').hidden = cards.length > 0;
+function filterCards() {
+  for (const card of cards) {
+    card.hidden = Boolean(day.value && card.dataset.date !== day.value);
+  }
+}
+function updateZone() {
+  const dates = new Set();
+  for (const card of cards) {
+    const local = card.querySelectorAll('span')[person.selectedIndex];
+    const date = local.dataset.day;
+    card.dataset.date = date;
+    dates.add(date);
+    card.querySelector('h2').textContent = date.slice(0,5) + ' · ' + local.querySelector('b').textContent;
+  }
+  day.options.length = 1;
+  for (const date of dates) day.add(new Option(date, date));
+  day.selectedIndex = 0;
+  filterCards();
+}
+person.onchange = updateZone;
+day.onchange = filterCards;
+updateZone();
+for (const button of document.querySelectorAll('button')) {
+  button.onclick = () => {
+    const ics = button.dataset.ics.replace(/\r?\n/g, '\r\n');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar;charset=utf-8'}));
+    link.download = 'okno.ics';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  };
+}
+</script>
+</html>
