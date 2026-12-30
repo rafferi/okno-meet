@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   report:
-    runs-on: ubuntu-24.04-arm
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +22,7 @@ jobs:
       - name: Find shared meeting slots and build offline calendar
         env:
           MINUTES: ${{ inputs.minutes || '45' }}
-        run: python planner.py data/week.json --minutes "$MINUTES"
+        run: python planner.py data/week.json --minutes "$env:MINUTES"
       - uses: actions/upload-artifact@v4
         with:
           name: okno-report
