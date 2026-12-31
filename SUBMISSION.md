@@ -4,15 +4,15 @@
 
 ## Quality CI
 
-[Конфигурация](.github/workflows/quality.yml) · [Запуски для main](https://github.com/rafferi/okno-meet/actions/workflows/quality.yml?query=branch%3Amain) · [Проверка кода 5a67039](https://github.com/rafferi/okno-meet/actions/runs/52821877200)
+[Конфигурация](.github/workflows/quality.yml) · [Успешная проверка кода d157366](https://github.com/rafferi/okno-meet/actions/runs/52860093555) · [Последние автоматические проверки main](https://github.com/rafferi/okno-meet/actions/workflows/quality.yml?query=branch%3Amain+event%3Apush)
 
-В задаче quality откройте шаги Ruff и Test scheduling. Ruff проверяет ошибки в коде и порядок импортов. В выводе pytest видны 12 проверок, включая пересечение рабочих часов, границы занятости, выбор лучшего времени, отсутствие вариантов, некорректные данные и содержимое календарного файла. Локально Ruff и все тесты прошли с первого запуска.
+В задаче quality откройте шаги Ruff и Test scheduling. Ruff проверяет ошибки в коде и порядок импортов. В выводе pytest видны 12 проверок, включая пересечение рабочих часов, границы занятости, выбор лучшего времени, отсутствие вариантов, некорректные данные и содержимое календарного файла. Обе проверки прошли на GitHub. Из-за задержки назначения исполнителей часть запусков была отменена. После восстановления очереди проверки прошли без исправлений в программе.
 
 ## Project CI
 
-[Конфигурация](.github/workflows/project.yml) · [Ручной запуск](https://github.com/rafferi/okno-meet/actions/workflows/project.yml) · [Запуск для 5a67039](https://github.com/rafferi/okno-meet/actions/runs/52821877289) · [Результат в разделе Artifacts](https://github.com/rafferi/okno-meet/actions/runs/52821877289#artifacts)
+[Конфигурация](.github/workflows/project.yml) · [Ручной запуск](https://github.com/rafferi/okno-meet/actions/workflows/project.yml) · [Успешный запуск для d157366](https://github.com/rafferi/okno-meet/actions/runs/52860097279) · [Скачать отчёт okno-report](https://github.com/rafferi/okno-meet/actions/runs/52860097279/artifacts/18286747678)
 
-При публикации программы workflow читает [расписания](data/week.json), ищет встречи на 45 минут и загружает новый index.html в okno-report. Войдите в GitHub, скачайте архив из Artifacts и откройте распакованный файл в браузере. Если срок хранения истёк, запустите Run workflow с параметром 45.
+В указанном запуске workflow прочитал [расписания](data/week.json), нашёл встречи на 45 минут и сохранил новый index.html в архиве okno-report. Войдите в GitHub, скачайте архив и откройте распакованный файл в браузере. Если срок хранения истёк, запустите Run workflow с параметром 45.
 
 Проверьте результат на примере Леи. Из 10 вариантов первым будет 2 февраля с 14:15 до 15:00. При выборе 1 февраля останется четыре варианта. Кнопка «В календарь» скачивает файл .ics с временем в UTC.
 
